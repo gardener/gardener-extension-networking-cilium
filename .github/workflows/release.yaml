@@ -33,7 +33,7 @@ jobs:
 
   release-to-github-and-bump:
     if: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
-    uses: gardener/cc-utils/.github/workflows/release.yaml@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
+    uses: gardener/cc-utils/.github/workflows/release.yaml@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
     needs:
       - build
     secrets: inherit
