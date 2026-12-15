@@ -62,7 +62,7 @@ jobs:
           # charts/code/examples, the Renovate ignore-deps config, and the sidecar image tags
           # synced into imagevector/images.yaml. This prevents the committed-back patch from
           # carrying arbitrary content a branch's Makefile might have produced elsewhere.
-          git add -A -- 'charts/**' 'cmd/**' 'example/**' 'pkg/**' 'renovate.json5' 'imagevector/images.yaml'
+          git add -A -- 'charts/**' 'cmd/**' 'example/**' 'pkg/**' 'renovate.json5' 'imagevector/images.yaml' 'hack/api-reference/*.md'
           if git diff --cached --quiet; then
             echo "has-changes=false" >> "${GITHUB_OUTPUT}"
           else
