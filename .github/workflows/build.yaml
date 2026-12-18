@@ -12,7 +12,7 @@ on:
 
 jobs:
   prepare:
-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@e4c03adb1925814693db7e16a439c3f297ac7f6c # 1.2892.0
+    uses: gardener/cc-utils/.github/workflows/prepare.yaml@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
     with:
       mode: ${{ inputs.mode }}
       version-commit-callback-action-path: .github/actions/prepare-release
@@ -28,7 +28,7 @@ jobs:
       packages: write
       id-token: write
     secrets: inherit
-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@e4c03adb1925814693db7e16a439c3f297ac7f6c # 1.2892.0
+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
     strategy:
       matrix:
         args:
@@ -78,7 +78,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
-    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@e4c03adb1925814693db7e16a439c3f297ac7f6c # 1.2892.0
+    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
     strategy:
       matrix:
         args:
@@ -117,7 +117,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@e4c03adb1925814693db7e16a439c3f297ac7f6c # 1.2892.0
+      - uses: gardener/cc-utils/.github/actions/trusted-checkout@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
@@ -130,7 +130,7 @@ jobs:
           tar czf /tmp/blobs.d/verify-log.tar.gz -C/tmp/blobs.d verify-log.txt
           tar czf /tmp/blobs.d/gosec-report.tar.gz gosec-report.sarif
       - name: add-reports-to-component-descriptor
-        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@e4c03adb1925814693db7e16a439c3f297ac7f6c # 1.2892.0
+        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@08c267ab981b54225f5958b53ffe6970054f241c # 1.2895.0
         with:
           blobs-directory: /tmp/blobs.d
           ocm-resources: |
